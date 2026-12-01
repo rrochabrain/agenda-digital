@@ -6,3 +6,5 @@ instance/
 .pytest_cache/
 .env
 .vercel/
+
+.vercel
