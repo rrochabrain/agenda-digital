@@ -18,13 +18,12 @@ def create_app(config=Config):
 
     # Importa depois do db para evitar import circular
     from agenda.controllers.contato_controller import bp as contatos_bp
-    from agenda.models.contato import Contato
+    from agenda.models import contato  # noqa: F401  (registra a tabela)
 
     app.register_blueprint(contatos_bp)
 
-    # Cria a tabela e coloca os contatos de exemplo na primeira vez
+    # Cria a tabela na primeira vez
     with app.app_context():
         db.create_all()
-        Contato.criar_exemplos_se_vazio()
 
     return app

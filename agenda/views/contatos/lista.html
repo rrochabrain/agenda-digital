@@ -51,8 +51,8 @@
       {% endfor %}
     </ul>
   {% else %}
-    <p class="vazio">Nenhum contato encontrado.</p>
+    <p class="vazio">
+      {{ "Nenhum contato encontrado." if busca else "Nenhum contato cadastrado ainda." }}
+    </p>
   {% endif %}
-
-  <p class="rodape-nota">Dados de exemplo</p>
 {% endblock %}

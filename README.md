@@ -31,7 +31,7 @@ pip install -r requirements.txt
 flask --app index run --debug
 ```
 
-Abra http://127.0.0.1:5000. Na primeira execução o banco (SQLite) é criado com os 8 contatos do Figma.
+Abra http://127.0.0.1:5000. Na primeira execução o banco (SQLite) é criado vazio, e a lista começa sem contatos.
 
 ## Banco de dados
 

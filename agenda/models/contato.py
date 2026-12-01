@@ -4,18 +4,6 @@ from sqlalchemy import func, or_
 
 from agenda.extensions import db
 
-# Contatos que aparecem no Figma (usados só na primeira execução)
-CONTATOS_EXEMPLO = [
-    ("Ana Martins", "(11) 98765-4321", "ana.martins@exemplo.com"),
-    ("Bruno Almeida", "(21) 99876-5432", "bruno.almeida@exemplo.com"),
-    ("Camila Rocha", "(31) 98765-1234", "camila.rocha@exemplo.com"),
-    ("Diego Santos", "(41) 99654-3210", "diego.santos@exemplo.com"),
-    ("Fernanda Lima", "(11) 99432-1098", "fernanda.lima@exemplo.com"),
-    ("Gabriel Costa", "(51) 98901-2345", "gabriel.costa@exemplo.com"),
-    ("Julia Oliveira", "(61) 99765-4321", "julia.oliveira@exemplo.com"),
-    ("Lucas Pereira", "(81) 98876-5432", "lucas.pereira@exemplo.com"),
-]
-
 
 class Contato(db.Model):
     __tablename__ = "contatos"
@@ -72,15 +60,6 @@ class Contato(db.Model):
     def excluir(self):
         db.session.delete(self)
         db.session.commit()
-
-    @staticmethod
-    def criar_exemplos_se_vazio():
-        """Na primeira vez, cadastra os 8 contatos do Figma."""
-        total = db.session.execute(db.select(func.count(Contato.id))).scalar()
-        if total == 0:
-            for nome, telefone, email in CONTATOS_EXEMPLO:
-                db.session.add(Contato(nome=nome, telefone=telefone, email=email))
-            db.session.commit()
 
 
 # ---------- Validação dos dados do formulário ----------

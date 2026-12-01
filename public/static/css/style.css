@@ -285,12 +285,6 @@ input:focus-visible {
   color: var(--texto-suave);
 }
 
-.rodape-nota {
-  margin-top: 24px;
-  font-size: 12px;
-  color: var(--texto-suave);
-}
-
 /* ===== Telas 2 e 3: formulário ===== */
 .campos {
   margin-top: 52px;
