@@ -1,0 +1,437 @@
+/* ===== Cores e medidas tiradas do Figma ===== */
+:root {
+  --fundo: #fcfcfa;
+  --verde: #3a5a4a;
+  --texto: #232b25;
+  --texto-suave: #69716a;
+  --superficie: #f1f3ee;
+  --borda: #e4e7e1;
+  --branco: #ffffff;
+  --perigo: #914039;
+  --perigo-fundo: #f7efec;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--fundo);
+  color: var(--texto);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+input,
+button {
+  font-family: inherit;
+}
+
+/* ===== Container do app (mobile first) ===== */
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: calc(28px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom));
+  background: var(--fundo);
+}
+
+/* Formulários ocupam toda a altura, assim o botão fica no final da tela */
+.tela-form {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+/* ===== Elementos que se repetem ===== */
+.logo {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--verde);
+}
+
+.barra-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.link-topo {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--verde);
+}
+
+.titulo {
+  margin-top: 44px;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 34px;
+  letter-spacing: -0.01em;
+}
+
+.subtitulo {
+  margin-top: 8px;
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--texto-suave);
+}
+
+/* ===== Botões ===== */
+.acoes {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 24px;
+}
+
+.botao {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 54px;
+  border: 0;
+  border-radius: 18px;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter 0.15s;
+}
+
+.botao:hover {
+  filter: brightness(1.08);
+}
+
+.botao:active {
+  filter: brightness(0.95);
+}
+
+.botao-primario {
+  background: var(--verde);
+  color: var(--branco);
+}
+
+.botao-secundario {
+  background: var(--superficie);
+  color: var(--texto);
+}
+
+.botao-perigo {
+  background: var(--perigo);
+  color: var(--branco);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--verde);
+  outline-offset: 2px;
+}
+
+/* ===== Tela 1: lista de contatos ===== */
+.cabecalho .logo {
+  display: block;
+  line-height: 24px;
+}
+
+.cabecalho-linha {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 12px;
+}
+
+.titulo-grande {
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 40px;
+  letter-spacing: -0.01em;
+}
+
+.botao-novo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 20px 0 14px;
+  border-radius: 999px;
+  background: var(--verde);
+  color: var(--branco);
+  font-size: 16px;
+  font-weight: 600;
+  transition: filter 0.15s;
+}
+
+.botao-novo:hover {
+  filter: brightness(1.08);
+}
+
+.busca {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 48px;
+  margin-top: 20px;
+  padding: 0 16px;
+  border-radius: 16px;
+  background: var(--superficie);
+  color: var(--texto-suave);
+}
+
+.busca svg {
+  flex-shrink: 0;
+}
+
+.busca input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-size: 15px;
+  color: var(--texto);
+}
+
+.busca input::placeholder {
+  color: var(--texto-suave);
+}
+
+.busca:focus-within {
+  box-shadow: 0 0 0 2px var(--verde);
+}
+
+.resumo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 15px;
+  padding-right: 22px;
+  font-size: 13px;
+  line-height: 16px;
+  color: var(--texto-suave);
+}
+
+.ordem {
+  font-weight: 500;
+  color: var(--verde);
+}
+
+.lista {
+  margin-top: 16px;
+  list-style: none;
+}
+
+.lista li + li {
+  border-top: 1px solid var(--borda);
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 22px 6px 0;
+}
+
+.item:hover .item-nome {
+  color: var(--verde);
+}
+
+.item-textos {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.item-nome {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 19px;
+}
+
+.item-telefone {
+  font-size: 13px;
+  line-height: 17px;
+  color: var(--texto-suave);
+}
+
+.item-email {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--texto-suave);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.item-seta {
+  flex-shrink: 0;
+  color: var(--texto-suave);
+}
+
+.vazio {
+  margin-top: 32px;
+  font-size: 14px;
+  text-align: center;
+  color: var(--texto-suave);
+}
+
+.rodape-nota {
+  margin-top: 24px;
+  font-size: 12px;
+  color: var(--texto-suave);
+}
+
+/* ===== Telas 2 e 3: formulário ===== */
+.campos {
+  margin-top: 52px;
+}
+
+.campo + .campo {
+  margin-top: 28px;
+}
+
+.campo label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.campo input {
+  display: block;
+  width: 100%;
+  height: 54px;
+  padding: 0 16px;
+  border: 1px solid var(--borda);
+  border-radius: 16px;
+  background: var(--branco);
+  font-size: 16px;
+  color: var(--texto);
+}
+
+.campo input::placeholder {
+  color: var(--texto-suave);
+  opacity: 0.85;
+}
+
+.campo input:focus {
+  outline: 0;
+  border-color: var(--verde);
+  box-shadow: 0 0 0 3px rgba(58, 90, 74, 0.15);
+}
+
+.dica {
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--texto-suave);
+}
+
+.mensagem-erro {
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--perigo);
+}
+
+.tem-erro input {
+  border-color: var(--perigo);
+}
+
+.obrigatorios {
+  margin-top: 20px;
+  font-size: 13px;
+  color: var(--texto-suave);
+}
+
+.link-perigo {
+  display: block;
+  margin-top: 36px;
+  font-size: 16px;
+  font-weight: 500;
+  text-align: center;
+  color: var(--perigo);
+}
+
+.link-perigo:hover {
+  text-decoration: underline;
+}
+
+/* ===== Tela 4: excluir contato ===== */
+.cartao-contato {
+  display: flex;
+  flex-direction: column;
+  margin-top: 88px;
+  padding: 20px;
+  border-radius: 24px;
+  background: var(--superficie);
+}
+
+.cartao-contato h2 {
+  margin-bottom: 16px;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 26px;
+}
+
+.cartao-rotulo {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--texto-suave);
+}
+
+.cartao-valor {
+  margin-bottom: 12px;
+  font-size: 16px;
+  line-height: 22px;
+  overflow-wrap: anywhere;
+}
+
+.cartao-valor:last-child {
+  margin-bottom: 0;
+}
+
+.aviso-perigo {
+  margin-top: 28px;
+  padding: 18px 16px;
+  border-radius: 16px;
+  background: var(--perigo-fundo);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--perigo);
+}
+
+/* ===== Telas maiores: o app vira um "cartão" centralizado ===== */
+@media (min-width: 768px) {
+  body {
+    padding: 40px 24px;
+    background: #e9ece6;
+  }
+
+  .app {
+    width: 100%;
+    max-width: 480px;
+    min-height: 760px;
+    margin: 0 auto;
+    padding: 36px 32px 32px;
+    border-radius: 40px;
+    box-shadow: 0 20px 60px rgba(35, 43, 37, 0.14);
+  }
+}
+
+@media (min-width: 1100px) {
+  .app {
+    max-width: 520px;
+  }
+}

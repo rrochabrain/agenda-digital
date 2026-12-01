@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block titulo %}Excluir contato{% endblock %}
+
+{% block conteudo %}
+  <form class="tela-form" method="post">
+    <div class="barra-topo">
+      <a class="link-topo" href="{{ url_for('contatos.editar', contato_id=contato.id) }}">Fechar</a>
+      <span class="logo">nexo</span>
+    </div>
+
+    <h1 class="titulo">Excluir {{ contato.nome }}?</h1>
+    <p class="subtitulo">Este contato será removido da sua agenda.</p>
+
+    <section class="cartao-contato">
+      <h2>{{ contato.nome }}</h2>
+      <span class="cartao-rotulo">Telefone</span>
+      <span class="cartao-valor">{{ contato.telefone }}</span>
+      <span class="cartao-rotulo">E-mail</span>
+      <span class="cartao-valor">{{ contato.email }}</span>
+    </section>
+
+    <p class="aviso-perigo">Essa ação não poderá ser desfeita.</p>
+
+    <div class="acoes">
+      <a class="botao botao-secundario" href="{{ url_for('contatos.editar', contato_id=contato.id) }}">Cancelar</a>
+      <button class="botao botao-perigo" type="submit">Excluir contato</button>
+    </div>
+  </form>
+{% endblock %}

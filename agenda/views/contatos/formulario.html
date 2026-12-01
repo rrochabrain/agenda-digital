@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{# Esta mesma tela serve para "Novo contato" e "Editar contato" #}
+
+{% block titulo %}{{ "Editar contato" if editando else "Novo contato" }}{% endblock %}
+
+{% block conteudo %}
+  <form class="tela-form" method="post" novalidate>
+    <div class="barra-topo">
+      <a class="link-topo" href="{{ url_for('contatos.lista') }}">Cancelar</a>
+      <span class="logo">nexo</span>
+    </div>
+
+    {% if editando %}
+      <h1 class="titulo">Editar contato</h1>
+      <p class="subtitulo">Atualize as informações deste contato.</p>
+    {% else %}
+      <h1 class="titulo">Novo contato</h1>
+      <p class="subtitulo">Adicione alguém à sua rede de contatos.</p>
+    {% endif %}
+
+    <div class="campos">
+      <div class="campo {{ 'tem-erro' if erros.nome }}">
+        <label for="nome">Nome completo *</label>
+        <input id="nome" name="nome" type="text" value="{{ valores.nome }}"
+               placeholder="Ex.: Ana Martins" autocomplete="name" maxlength="120" required>
+        {% if erros.nome %}<p class="mensagem-erro">{{ erros.nome }}</p>{% endif %}
+      </div>
+
+      <div class="campo {{ 'tem-erro' if erros.telefone }}">
+        <label for="telefone">Telefone *</label>
+        <input id="telefone" name="telefone" type="tel" value="{{ valores.telefone }}"
+               placeholder="(00) 00000-0000" autocomplete="tel" maxlength="15" required>
+        {% if erros.telefone %}
+          <p class="mensagem-erro">{{ erros.telefone }}</p>
+        {% else %}
+          <p class="dica">Inclua o DDD.</p>
+        {% endif %}
+      </div>
+
+      <div class="campo {{ 'tem-erro' if erros.email }}">
+        <label for="email">E-mail *</label>
+        <input id="email" name="email" type="email" value="{{ valores.email }}"
+               placeholder="nome@exemplo.com" autocomplete="email" maxlength="120" required>
+        {% if erros.email %}<p class="mensagem-erro">{{ erros.email }}</p>{% endif %}
+      </div>
+    </div>
+
+    <p class="obrigatorios">* Campos obrigatórios</p>
+
+    {% if editando %}
+      <a class="link-perigo" href="{{ url_for('contatos.excluir', contato_id=contato.id) }}">Excluir contato</a>
+    {% endif %}
+
+    <div class="acoes">
+      <button class="botao botao-primario" type="submit">
+        {{ "Salvar alterações" if editando else "Cadastrar contato" }}
+      </button>
+    </div>
+  </form>
+{% endblock %}

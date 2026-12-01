@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block titulo %}Contatos{% endblock %}
+
+{% block conteudo %}
+  <header class="cabecalho">
+    <span class="logo">nexo</span>
+    <div class="cabecalho-linha">
+      <h1 class="titulo-grande">Contatos</h1>
+      <a class="botao-novo" href="{{ url_for('contatos.novo') }}">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        Novo
+      </a>
+    </div>
+  </header>
+
+  <form class="busca" method="get" action="{{ url_for('contatos.lista') }}" role="search">
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      <circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" stroke-width="1.6"/>
+      <path d="M12.8 12.8L17 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    </svg>
+    <input id="busca" type="text" name="q" value="{{ busca }}" placeholder="Buscar contatos..."
+           autocomplete="off" aria-label="Buscar contatos">
+    <input type="hidden" name="ordem" value="{{ ordem }}">
+  </form>
+
+  <div class="resumo">
+    <span>{{ contatos|length }} {{ "contato" if contatos|length == 1 else "contatos" }}</span>
+    <a class="ordem" href="{{ url_for('contatos.lista', q=busca or None, ordem=proxima_ordem) }}">
+      Nome ({{ "A–Z" if ordem == "asc" else "Z–A" }})
+    </a>
+  </div>
+
+  {% if contatos %}
+    <ul class="lista">
+      {% for contato in contatos %}
+        <li>
+          <a class="item" href="{{ url_for('contatos.editar', contato_id=contato.id) }}">
+            <div class="item-textos">
+              <span class="item-nome">{{ contato.nome }}</span>
+              <span class="item-telefone">{{ contato.telefone }}</span>
+              <span class="item-email">{{ contato.email }}</span>
+            </div>
+            <svg class="item-seta" width="10" height="16" viewBox="0 0 10 16" fill="none" aria-hidden="true">
+              <path d="M2 2l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="vazio">Nenhum contato encontrado.</p>
+  {% endif %}
+
+  <p class="rodape-nota">Dados de exemplo</p>
+{% endblock %}
