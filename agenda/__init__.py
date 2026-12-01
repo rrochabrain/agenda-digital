@@ -16,9 +16,9 @@ def create_app(config=Config):
 
     db.init_app(app)
 
-    # Importa depois do db para evitar import circular
+    # Importa depois do db para evitar import circular.
+    # O controller importa o model, e é isso que registra a tabela no banco.
     from agenda.controllers.contato_controller import bp as contatos_bp
-    from agenda.models import contato  # noqa: F401  (registra a tabela)
 
     app.register_blueprint(contatos_bp)
 

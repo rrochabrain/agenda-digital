@@ -49,7 +49,6 @@ class Contato(db.Model):
         contato = Contato(nome=dados["nome"], telefone=dados["telefone"], email=dados["email"])
         db.session.add(contato)
         db.session.commit()
-        return contato
 
     def atualizar(self, dados):
         self.nome = dados["nome"]
