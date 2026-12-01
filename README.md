@@ -20,7 +20,6 @@ agenda/
 public/static/                       # CSS e JavaScript
 config.py                            # configuração do banco
 index.py                             # ponto de entrada da aplicação
-tests/                               # testes automatizados
 ```
 
 ## Como rodar
@@ -33,13 +32,6 @@ flask --app index run --debug
 ```
 
 Abra http://127.0.0.1:5000. Na primeira execução o banco (SQLite) é criado com os 8 contatos do Figma.
-
-## Testes
-
-```bash
-pip install pytest
-pytest
-```
 
 ## Banco de dados
 
