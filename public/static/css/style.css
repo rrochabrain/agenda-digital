@@ -40,7 +40,7 @@ button {
   flex-direction: column;
   min-height: 100vh;
   min-height: 100dvh;
-  padding: calc(28px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom));
+  padding: calc(1.75rem + env(safe-area-inset-top)) 1.5rem calc(1.5rem + env(safe-area-inset-bottom));
   background: var(--fundo);
 }
 
@@ -53,7 +53,7 @@ button {
 
 /* ===== Elementos que se repetem ===== */
 .logo {
-  font-size: 20px;
+  font-size: 1.25rem;
   font-weight: 800;
   letter-spacing: -0.02em;
   color: var(--verde);
@@ -66,23 +66,23 @@ button {
 }
 
 .link-topo {
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 500;
   color: var(--verde);
 }
 
 .titulo {
-  margin-top: 44px;
-  font-size: 28px;
+  margin-top: 2.75rem;
+  font-size: 1.75rem;
   font-weight: 600;
-  line-height: 34px;
+  line-height: 2.125rem;
   letter-spacing: -0.01em;
 }
 
 .subtitulo {
-  margin-top: 8px;
-  font-size: 15px;
-  line-height: 22px;
+  margin-top: 0.5rem;
+  font-size: 0.9375rem;
+  line-height: 1.375rem;
   color: var(--texto-suave);
 }
 
@@ -90,9 +90,9 @@ button {
 .acoes {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 0.75rem;
   margin-top: auto;
-  padding-top: 24px;
+  padding-top: 1.5rem;
 }
 
 .botao {
@@ -100,10 +100,10 @@ button {
   align-items: center;
   justify-content: center;
   width: 100%;
-  height: 54px;
+  height: 3.375rem;
   border: 0;
-  border-radius: 18px;
-  font-size: 17px;
+  border-radius: 1.125rem;
+  font-size: 1.0625rem;
   font-weight: 600;
   cursor: pointer;
   transition: filter 0.15s;
@@ -142,33 +142,33 @@ input:focus-visible {
 /* ===== Tela 1: lista de contatos ===== */
 .cabecalho .logo {
   display: block;
-  line-height: 24px;
+  line-height: 1.5rem;
 }
 
 .cabecalho-linha {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-top: 12px;
+  margin-top: 0.75rem;
 }
 
 .titulo-grande {
-  font-size: 32px;
+  font-size: 2rem;
   font-weight: 600;
-  line-height: 40px;
+  line-height: 2.5rem;
   letter-spacing: -0.01em;
 }
 
 .botao-novo {
   display: flex;
   align-items: center;
-  gap: 8px;
-  height: 42px;
-  padding: 0 20px 0 14px;
+  gap: 0.5rem;
+  height: 2.625rem;
+  padding: 0 1.25rem 0 0.875rem;
   border-radius: 999px;
   background: var(--verde);
   color: var(--branco);
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 600;
   transition: filter 0.15s;
 }
@@ -180,11 +180,11 @@ input:focus-visible {
 .busca {
   display: flex;
   align-items: center;
-  gap: 12px;
-  height: 48px;
-  margin-top: 20px;
-  padding: 0 16px;
-  border-radius: 16px;
+  gap: 0.75rem;
+  height: 3rem;
+  margin-top: 1.25rem;
+  padding: 0 1rem;
+  border-radius: 1rem;
   background: var(--superficie);
   color: var(--texto-suave);
 }
@@ -199,7 +199,7 @@ input:focus-visible {
   border: 0;
   outline: 0;
   background: transparent;
-  font-size: 15px;
+  font-size: 0.9375rem;
   color: var(--texto);
 }
 
@@ -215,10 +215,10 @@ input:focus-visible {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-top: 15px;
-  padding-right: 22px;
-  font-size: 13px;
-  line-height: 16px;
+  margin-top: 0.9375rem;
+  padding-right: 1.375rem;
+  font-size: 0.8125rem;
+  line-height: 1rem;
   color: var(--texto-suave);
 }
 
@@ -228,7 +228,7 @@ input:focus-visible {
 }
 
 .lista {
-  margin-top: 16px;
+  margin-top: 1rem;
   list-style: none;
 }
 
@@ -240,7 +240,7 @@ input:focus-visible {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 6px 22px 6px 0;
+  padding: 0.375rem 1.375rem 0.375rem 0;
 }
 
 .item:hover .item-nome {
@@ -254,20 +254,20 @@ input:focus-visible {
 }
 
 .item-nome {
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 500;
-  line-height: 19px;
+  line-height: 1.1875rem;
 }
 
 .item-telefone {
-  font-size: 13px;
-  line-height: 17px;
+  font-size: 0.8125rem;
+  line-height: 1.0625rem;
   color: var(--texto-suave);
 }
 
 .item-email {
-  font-size: 12px;
-  line-height: 16px;
+  font-size: 0.75rem;
+  line-height: 1rem;
   color: var(--texto-suave);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -279,38 +279,38 @@ input:focus-visible {
 }
 
 .vazio {
-  margin-top: 32px;
-  font-size: 14px;
+  margin-top: 2rem;
+  font-size: 0.875rem;
   text-align: center;
   color: var(--texto-suave);
 }
 
 /* ===== Telas 2 e 3: formulário ===== */
 .campos {
-  margin-top: 52px;
+  margin-top: 3.25rem;
 }
 
 .campo + .campo {
-  margin-top: 28px;
+  margin-top: 1.75rem;
 }
 
 .campo label {
   display: block;
-  margin-bottom: 10px;
-  font-size: 15px;
+  margin-bottom: 0.625rem;
+  font-size: 0.9375rem;
   font-weight: 500;
-  line-height: 20px;
+  line-height: 1.25rem;
 }
 
 .campo input {
   display: block;
   width: 100%;
-  height: 54px;
-  padding: 0 16px;
+  height: 3.375rem;
+  padding: 0 1rem;
   border: 1px solid var(--borda);
-  border-radius: 16px;
+  border-radius: 1rem;
   background: var(--branco);
-  font-size: 16px;
+  font-size: 1rem;
   color: var(--texto);
 }
 
@@ -326,16 +326,16 @@ input:focus-visible {
 }
 
 .dica {
-  margin-top: 6px;
-  font-size: 12px;
-  line-height: 16px;
+  margin-top: 0.375rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
   color: var(--texto-suave);
 }
 
 .mensagem-erro {
-  margin-top: 6px;
-  font-size: 12px;
-  line-height: 16px;
+  margin-top: 0.375rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
   color: var(--perigo);
 }
 
@@ -344,15 +344,15 @@ input:focus-visible {
 }
 
 .obrigatorios {
-  margin-top: 20px;
-  font-size: 13px;
+  margin-top: 1.25rem;
+  font-size: 0.8125rem;
   color: var(--texto-suave);
 }
 
 .link-perigo {
   display: block;
-  margin-top: 36px;
-  font-size: 16px;
+  margin-top: 2.25rem;
+  font-size: 1rem;
   font-weight: 500;
   text-align: center;
   color: var(--perigo);
@@ -366,29 +366,29 @@ input:focus-visible {
 .cartao-contato {
   display: flex;
   flex-direction: column;
-  margin-top: 88px;
-  padding: 20px;
-  border-radius: 24px;
+  margin-top: 5.5rem;
+  padding: 1.25rem;
+  border-radius: 1.5rem;
   background: var(--superficie);
 }
 
 .cartao-contato h2 {
-  margin-bottom: 16px;
-  font-size: 20px;
+  margin-bottom: 1rem;
+  font-size: 1.25rem;
   font-weight: 600;
-  line-height: 26px;
+  line-height: 1.625rem;
 }
 
 .cartao-rotulo {
-  font-size: 12px;
-  line-height: 16px;
+  font-size: 0.75rem;
+  line-height: 1rem;
   color: var(--texto-suave);
 }
 
 .cartao-valor {
-  margin-bottom: 12px;
-  font-size: 16px;
-  line-height: 22px;
+  margin-bottom: 0.75rem;
+  font-size: 1rem;
+  line-height: 1.375rem;
   overflow-wrap: anywhere;
 }
 
@@ -397,35 +397,60 @@ input:focus-visible {
 }
 
 .aviso-perigo {
-  margin-top: 28px;
-  padding: 18px 16px;
-  border-radius: 16px;
+  margin-top: 1.75rem;
+  padding: 1.125rem 1rem;
+  border-radius: 1rem;
   background: var(--perigo-fundo);
-  font-size: 14px;
-  line-height: 20px;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
   color: var(--perigo);
 }
 
-/* ===== Telas maiores: o app vira um "cartão" centralizado ===== */
-@media (min-width: 768px) {
+/* ===== Telas maiores =====
+   Tudo está em rem, então basta aumentar o tamanho-base (html) para o
+   conteúdo inteiro crescer junto. O app vira um cartão centralizado. */
+:root {
+  --margem-tela: 2.5rem;
+}
+
+@media (min-width: 720px) {
+  html {
+    font-size: 112.5%; /* 18px */
+  }
+
   body {
-    padding: 40px 24px;
+    padding: var(--margem-tela) 1.5rem;
     background: #e9ece6;
   }
 
   .app {
     width: 100%;
-    max-width: 480px;
-    min-height: 760px;
+    max-width: 30rem;
+    min-height: calc(100vh - 2 * var(--margem-tela));
+    min-height: calc(100dvh - 2 * var(--margem-tela));
     margin: 0 auto;
-    padding: 36px 32px 32px;
-    border-radius: 40px;
-    box-shadow: 0 20px 60px rgba(35, 43, 37, 0.14);
+    padding: 2.25rem 2rem 2rem;
+    border-radius: 2.5rem;
+    box-shadow: 0 1.25rem 3.75rem rgba(35, 43, 37, 0.14);
   }
 }
 
-@media (min-width: 1100px) {
-  .app {
-    max-width: 520px;
+@media (min-width: 1260px) {
+  :root {
+    --margem-tela: 3rem;
+  }
+
+  html {
+    font-size: 125%; /* 20px */
+  }
+}
+
+@media (min-width: 1920px) {
+  :root {
+    --margem-tela: 4rem;
+  }
+
+  html {
+    font-size: 150%; /* 24px */
   }
 }
