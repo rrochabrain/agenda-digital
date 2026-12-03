@@ -37,7 +37,7 @@
     <ul class="lista">
       {% for contato in contatos %}
         <li>
-          <a class="item" href="{{ url_for('contatos.editar', contato_id=contato.id) }}">
+          <a class="item" href="{{ url_for('contatos.editar', id=contato.id) }}">
             <div class="item-textos">
               <span class="item-nome">{{ contato.nome }}</span>
               <span class="item-telefone">{{ contato.telefone }}</span>

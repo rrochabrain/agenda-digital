@@ -1,41 +1,38 @@
-// ===== Máscara do telefone: (00) 00000-0000 =====
-const campoTelefone = document.querySelector("#telefone");
+// mascara do telefone
+var telefone = document.getElementById("telefone");
 
-if (campoTelefone) {
-  campoTelefone.addEventListener("input", function () {
-    const numeros = campoTelefone.value.replace(/\D/g, "").slice(0, 11);
-    let texto = numeros;
+if (telefone != null) {
+  telefone.addEventListener("input", function () {
+    var numeros = telefone.value.replace(/\D/g, "").substring(0, 11);
 
     if (numeros.length > 10) {
-      texto = numeros.replace(/^(\d{2})(\d{5})(\d{0,4}).*/, "($1) $2-$3");
+      telefone.value = "(" + numeros.substring(0, 2) + ") " + numeros.substring(2, 7) + "-" + numeros.substring(7);
     } else if (numeros.length > 6) {
-      texto = numeros.replace(/^(\d{2})(\d{4})(\d{0,4}).*/, "($1) $2-$3");
+      telefone.value = "(" + numeros.substring(0, 2) + ") " + numeros.substring(2, 6) + "-" + numeros.substring(6);
     } else if (numeros.length > 2) {
-      texto = numeros.replace(/^(\d{2})(\d{0,5}).*/, "($1) $2");
+      telefone.value = "(" + numeros.substring(0, 2) + ") " + numeros.substring(2);
     } else if (numeros.length > 0) {
-      texto = "(" + numeros;
+      telefone.value = "(" + numeros;
+    } else {
+      telefone.value = "";
     }
-
-    campoTelefone.value = texto;
   });
 }
 
-// ===== Busca da lista: envia o formulário enquanto a pessoa digita =====
-const campoBusca = document.querySelector("#busca");
+// faz a busca sozinho quando para de digitar
+var busca = document.getElementById("busca");
+var timer;
 
-if (campoBusca) {
-  let espera;
-
-  campoBusca.addEventListener("input", function () {
-    clearTimeout(espera);
-    espera = setTimeout(function () {
-      campoBusca.form.submit();
+if (busca != null) {
+  busca.addEventListener("input", function () {
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      busca.form.submit();
     }, 400);
   });
 
-  // Depois de buscar, devolve o cursor para o final do campo
-  if (campoBusca.value) {
-    campoBusca.focus();
-    campoBusca.setSelectionRange(campoBusca.value.length, campoBusca.value.length);
+  if (busca.value != "") {
+    busca.focus();
+    busca.setSelectionRange(busca.value.length, busca.value.length);
   }
 }

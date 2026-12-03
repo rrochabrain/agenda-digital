@@ -5,7 +5,7 @@
 {% block conteudo %}
   <form class="tela-form" method="post">
     <div class="barra-topo">
-      <a class="link-topo" href="{{ url_for('contatos.editar', contato_id=contato.id) }}">Fechar</a>
+      <a class="link-topo" href="{{ url_for('contatos.editar', id=contato.id) }}">Fechar</a>
       <span class="logo">nexo</span>
     </div>
 
@@ -23,7 +23,7 @@
     <p class="aviso-perigo">Essa ação não poderá ser desfeita.</p>
 
     <div class="acoes">
-      <a class="botao botao-secundario" href="{{ url_for('contatos.editar', contato_id=contato.id) }}">Cancelar</a>
+      <a class="botao botao-secundario" href="{{ url_for('contatos.editar', id=contato.id) }}">Cancelar</a>
       <button class="botao botao-perigo" type="submit">Excluir contato</button>
     </div>
   </form>

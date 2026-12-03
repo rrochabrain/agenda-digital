@@ -1,43 +1,32 @@
-# nexo · Agenda digital
+# Agenda Digital - nexo
 
-Agenda de contatos feita a partir do design do Figma **agenda-digital001**.
-Aplicação web *mobile first* (também funciona em telas maiores) com Flask, SQLAlchemy, HTML e CSS, seguindo o padrão MVC.
+Trabalho da A3. Agenda de contatos feita em Flask com SQLAlchemy, usando o padrão MVC.
 
-## O que dá para fazer
+## Funcionalidades
 
-- Ver a lista de contatos, buscar por nome, telefone ou e-mail e inverter a ordem (A–Z / Z–A)
-- Cadastrar um novo contato
-- Editar um contato
-- Excluir um contato (com tela de confirmação)
+- Listar contatos
+- Buscar contato por nome, telefone ou e-mail
+- Ordenar de A-Z ou Z-A
+- Cadastrar contato
+- Editar contato
+- Excluir contato
 
-## Estrutura (MVC)
+## Pastas
 
-```
-agenda/
-  models/contato.py                  # Model: tabela, consultas e validação
-  controllers/contato_controller.py  # Controller: rotas e regras de cada tela
-  views/                             # View: templates HTML (Jinja)
-public/static/                       # CSS e JavaScript
-config.py                            # configuração do banco
-index.py                             # ponto de entrada da aplicação
-```
+- `agenda/models` - model do contato
+- `agenda/controllers` - rotas
+- `agenda/views` - telas em HTML
+- `public/static` - CSS e JS
 
 ## Como rodar
 
-```bash
+```
 python -m venv .venv
-.venv\Scripts\activate        # no Linux/Mac: source .venv/bin/activate
+.venv\Scripts\activate
 pip install -r requirements.txt
 flask --app index run --debug
 ```
 
-Abra http://127.0.0.1:5000. Na primeira execução o banco (SQLite) é criado vazio, e a lista começa sem contatos.
+Depois abrir http://127.0.0.1:5000
 
-## Banco de dados
-
-- Local: SQLite (`instance/agenda.db`), criado automaticamente.
-- Em produção: defina a variável de ambiente `DATABASE_URL` com a URL de um banco Postgres.
-
-## Deploy
-
-O projeto está pronto para a Vercel (detecta o Flask pelo `index.py`).
+O banco é SQLite e é criado sozinho. Na Vercel dá pra usar Postgres colocando a variável `DATABASE_URL`.

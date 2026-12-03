@@ -1,89 +1,94 @@
-from flask import Blueprint, redirect, render_template, request, url_for
+from flask import Blueprint, redirect, render_template, request
 
-from agenda.models.contato import Contato, limpar_dados, validar_dados
+from agenda import db
+from agenda.models.contato import Contato, formatar_telefone, validar
 
 bp = Blueprint("contatos", __name__)
-
-
-def ler_formulario():
-    """Lê os campos enviados pelo formulário e já limpa os dados."""
-    return limpar_dados(
-        request.form.get("nome", ""),
-        request.form.get("telefone", ""),
-        request.form.get("email", ""),
-    )
-
-
-# ---------- Tela 1: lista de contatos ----------
 
 
 @bp.route("/")
 def lista():
     busca = request.args.get("q", "").strip()
-    ordem = "desc" if request.args.get("ordem") == "desc" else "asc"
+    ordem = request.args.get("ordem", "asc")
 
-    contatos = Contato.listar(busca, ordem)
-    proxima_ordem = "asc" if ordem == "desc" else "desc"
+    contatos = Contato.query
 
-    return render_template(
-        "contatos/lista.html",
-        contatos=contatos,
-        busca=busca,
-        ordem=ordem,
-        proxima_ordem=proxima_ordem,
-    )
+    # busca pelo nome, telefone ou email
+    if busca != "":
+        contatos = contatos.filter(
+            Contato.nome.ilike("%" + busca + "%")
+            | Contato.telefone.ilike("%" + busca + "%")
+            | Contato.email.ilike("%" + busca + "%")
+        )
 
+    if ordem == "desc":
+        contatos = contatos.order_by(db.func.lower(Contato.nome).desc()).all()
+        proxima_ordem = "asc"
+    else:
+        ordem = "asc"
+        contatos = contatos.order_by(db.func.lower(Contato.nome)).all()
+        proxima_ordem = "desc"
 
-# ---------- Tela 2: novo contato ----------
+    return render_template("contatos/lista.html", contatos=contatos, busca=busca, ordem=ordem, proxima_ordem=proxima_ordem)
 
 
 @bp.route("/contatos/novo", methods=["GET", "POST"])
 def novo():
-    valores = {"nome": "", "telefone": "", "email": ""}
-    erros = {}
+    if request.method == "GET":
+        valores = {"nome": "", "telefone": "", "email": ""}
+        return render_template("contatos/formulario.html", editando=False, valores=valores, erros={})
+
+    # tira os espacos a mais do nome
+    nome = " ".join(request.form["nome"].split())
+    telefone = formatar_telefone(request.form["telefone"])
+    email = request.form["email"].strip().lower()
+
+    erros = validar(nome, telefone, email)
+
+    if len(erros) > 0:
+        valores = {"nome": nome, "telefone": telefone, "email": email}
+        return render_template("contatos/formulario.html", editando=False, valores=valores, erros=erros)
+
+    contato = Contato(nome=nome, telefone=telefone, email=email)
+    db.session.add(contato)
+    db.session.commit()
+
+    return redirect("/")
+
+
+@bp.route("/contatos/<int:id>/editar", methods=["GET", "POST"])
+def editar(id):
+    contato = Contato.query.get_or_404(id)
+
+    if request.method == "GET":
+        valores = {"nome": contato.nome, "telefone": contato.telefone, "email": contato.email}
+        return render_template("contatos/formulario.html", editando=True, contato=contato, valores=valores, erros={})
+
+    nome = " ".join(request.form["nome"].split())
+    telefone = formatar_telefone(request.form["telefone"])
+    email = request.form["email"].strip().lower()
+
+    erros = validar(nome, telefone, email)
+
+    if len(erros) > 0:
+        valores = {"nome": nome, "telefone": telefone, "email": email}
+        return render_template("contatos/formulario.html", editando=True, contato=contato, valores=valores, erros=erros)
+
+    contato.nome = nome
+    contato.telefone = telefone
+    contato.email = email
+    db.session.commit()
+
+    return redirect("/")
+
+
+@bp.route("/contatos/<int:id>/excluir", methods=["GET", "POST"])
+def excluir(id):
+    contato = Contato.query.get_or_404(id)
 
     if request.method == "POST":
-        valores = ler_formulario()
-        erros = validar_dados(valores)
-
-        if not erros:
-            Contato.criar(valores)
-            return redirect(url_for("contatos.lista"))
-
-    return render_template("contatos/formulario.html", editando=False, valores=valores, erros=erros)
-
-
-# ---------- Tela 3: editar contato ----------
-
-
-@bp.route("/contatos/<int:contato_id>/editar", methods=["GET", "POST"])
-def editar(contato_id):
-    contato = Contato.buscar_por_id(contato_id)
-    valores = {"nome": contato.nome, "telefone": contato.telefone, "email": contato.email}
-    erros = {}
-
-    if request.method == "POST":
-        valores = ler_formulario()
-        erros = validar_dados(valores)
-
-        if not erros:
-            contato.atualizar(valores)
-            return redirect(url_for("contatos.lista"))
-
-    return render_template(
-        "contatos/formulario.html", editando=True, contato=contato, valores=valores, erros=erros
-    )
-
-
-# ---------- Tela 4: excluir contato ----------
-
-
-@bp.route("/contatos/<int:contato_id>/excluir", methods=["GET", "POST"])
-def excluir(contato_id):
-    contato = Contato.buscar_por_id(contato_id)
-
-    if request.method == "POST":
-        contato.excluir()
-        return redirect(url_for("contatos.lista"))
+        db.session.delete(contato)
+        db.session.commit()
+        return redirect("/")
 
     return render_template("contatos/excluir.html", contato=contato)

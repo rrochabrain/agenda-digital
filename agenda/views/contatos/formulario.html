@@ -1,7 +1,5 @@
 {% extends "base.html" %}
 
-{# Esta mesma tela serve para "Novo contato" e "Editar contato" #}
-
 {% block titulo %}{{ "Editar contato" if editando else "Novo contato" }}{% endblock %}
 
 {% block conteudo %}
@@ -49,7 +47,7 @@
     <p class="obrigatorios">* Campos obrigatórios</p>
 
     {% if editando %}
-      <a class="link-perigo" href="{{ url_for('contatos.excluir', contato_id=contato.id) }}">Excluir contato</a>
+      <a class="link-perigo" href="{{ url_for('contatos.excluir', id=contato.id) }}">Excluir contato</a>
     {% endif %}
 
     <div class="acoes">
